@@ -1,0 +1,14 @@
+# Manifiesto del producto. Contrato: product.schema.json de red-factory.
+product: {{ product }}
+factory_version: {{ factory_version }}
+mode: {{ mode }}
+profile: {{ profile }}
+owners:
+  product: {{ owners_product | tojson }}
+  tech_lead: {{ owners_tech_lead | tojson }}
+  security: {{ owners_security | tojson }}
+components: []        # llegan en Fase 3 con `factory component add`
+external: []
+public: []
+flows: {}
+deviations: []

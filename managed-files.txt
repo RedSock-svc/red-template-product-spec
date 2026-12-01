@@ -1,0 +1,5 @@
+# Archivos de <producto>-spec gestionados por esta plantilla (docs/11 §2.D de red-factory).
+# Un patrón por línea. Solo cambian con `copier update`; editarlos a mano exige declararlo
+# en `deviations:` de product.yaml. Los workflows se añaden en v0.2.0 (Fase 2).
+spec/requirements/base.yaml
+docs/templates/**

@@ -1,0 +1,36 @@
+# Modelo de amenazas de {{ product }}
+
+Checklist vivo y ligero (docs/05 de red-factory). Se revisa al nacer el producto y cada vez que se añade un componente, un sistema externo o datos sensibles nuevos.
+
+- **Perfil:** `{{ profile }}`
+- **Última revisión:** _pendiente (al nacer el producto)_
+
+## Autenticación
+
+- [ ] Todos los accesos pasan por el proveedor OpenID Connect (`NFR-BASE-002`).
+- [ ] El personal interno usa un espacio separado de los clientes y MFA.
+
+## Autorización
+
+- [ ] Cada operación tiene una regla de autorización explícita y se deniega por defecto (`NFR-BASE-003`).
+- [ ] Cada operación protegida tiene un escenario Gherkin de acceso denegado.
+
+## Datos personales y sensibles
+
+- [ ] Cada entidad de `spec/domain/` clasifica sus campos (`public`, `internal`, `personal`, `sensitive`).
+- [ ] Los datos `personal` y `sensitive` tienen retención y borrado definidos.
+- [ ] Los logs no muestran estos datos sin enmascarar (`NFR-BASE-005`).
+
+## Sistemas externos
+
+- [ ] Cada externo tiene credenciales propias, guardadas fuera de Git (`NFR-BASE-004`).
+- [ ] Está definido qué pasa si el externo no responde.
+
+## Pagos
+
+- [ ] No aplica, o los datos de tarjeta nunca pasan por el producto (los gestiona el proveedor de pagos).
+
+## Abuso y límites de uso
+
+- [ ] Las operaciones públicas tienen límite de peticiones.
+- [ ] Las acciones costosas o masivas tienen protección contra uso automatizado.

@@ -1,0 +1,51 @@
+# AGENTS.md · {{ product }}-spec
+
+Guía para cualquier persona o agente de IA que trabaje en este repositorio. Si algo de aquí deja de ser verdad, se corrige en el mismo PR que lo cambia.
+
+**Antes de nada, lee [`.agents/_rules.md`](.agents/_rules.md):** son las reglas comunes a todos los repositorios de Red Factory.
+
+## Qué es este repositorio
+
+La especificación de **{{ product }}**: define **qué** debe construirse, no cómo. Es la fuente de verdad funcional de todos sus componentes.
+
+- **Modo:** `{{ mode }}`
+- **Perfil:** `{{ profile }}`
+- **Manifiesto:** [`product.yaml`](product.yaml) (componentes, contratos, externos y responsables)
+
+## Dónde va cada cosa
+
+```text
+product.yaml                manifiesto del producto
+spec/use-cases/UC-XXX-*/    use-case.md + acceptance.feature (+ interface.md si hay UI)
+spec/domain/                glossary.md y entidades con la clase de cada dato
+spec/rules/                 reglas de negocio (### BR-XXX · título)
+spec/texts/                 textos visibles y mensajes de error
+spec/contracts/             APIs y eventos (<nombre>.vN.openapi.yaml / .asyncapi.yaml)
+spec/requirements/          base.yaml (NFR-BASE, gestionado) y non-functional.yaml (NFR-XXX)
+docs/                       architecture.md, adr/, security/threats.md, incidents/, templates/
+e2e/                        tests Playwright de los escenarios @e2e
+```
+
+Para un caso de uso nuevo, copia `docs/templates/use-case.md` y `docs/templates/acceptance.feature` en `spec/use-cases/UC-XXX-<nombre>/`.
+
+## Idioma
+
+Carpetas, claves YAML e identificadores (`UC-`, `BR-`, `NFR-`, `ADR-`) en inglés. Prosa, reglas, textos y escenarios Gherkin (`# language: es`) en español.
+
+## Archivos que no se editan a mano
+
+- `spec/requirements/base.yaml` y `docs/templates/`: los gestiona la plantilla `red-template-product-spec`.
+- `.agents/`: lo sincroniza `factory skills sync` desde `red-factory`.
+- `.copier-answers.yml`: lo gestiona copier.
+
+## Reglas de trabajo
+
+- Todo cambio entra por Pull Request; nunca se hace `push` directo a `main`.
+- No se inventan requisitos: si falta información, se pregunta (ver `.agents/_rules.md`).
+- Un caso de uso con `TODO` o con `## Preguntas abiertas` no está listo para programar.
+
+## Comandos
+
+```powershell
+factory skills sync
+```

@@ -1,0 +1,48 @@
+# Plantilla de `<producto>-spec`. La usa `factory product init`; ver README.md.
+#
+# Las preguntas solo recogen datos. Quien valida el resultado es `factory`
+# (modelos Pydantic de `product.yaml`): una única fuente de verdad.
+
+_subdirectory: template
+_min_copier_version: "9.0.0"
+_answers_file: .copier-answers.yml
+
+product:
+  type: str
+  help: Nombre del producto en kebab-case (ej. pedidos)
+
+mode:
+  type: str
+  help: Tamaño del equipo
+  choices:
+    - solo
+    - team
+    - scale
+  default: solo
+
+profile:
+  type: str
+  help: Perfil de controles (regulated = pagos, salud, banca o normativa exigente)
+  choices:
+    - standard
+    - regulated
+  default: standard
+
+owners_product:
+  type: yaml
+  help: "Usuarios de GitHub responsables de producto, como lista (ej. [ana])"
+
+owners_tech_lead:
+  type: yaml
+  help: "Usuarios de GitHub responsables técnicos, como lista (ej. [luis])"
+
+owners_security:
+  type: yaml
+  help: "Usuarios de GitHub responsables de seguridad, como lista (ej. [marta])"
+  default: []
+  when: "{{ profile == 'regulated' or mode == 'scale' }}"
+
+factory_version:
+  type: str
+  help: Versión de red-factory que crea el producto (`factory product init` pasa la suya)
+  default: "0.2.0"
