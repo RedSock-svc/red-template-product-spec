@@ -1,0 +1,11 @@
+# Requisitos no funcionales propios del producto (NFR-001, NFR-002…).
+# Solo requisitos medibles que endurecen o completan la línea base de base.yaml.
+# Contrato: nfr.schema.json de red-factory (docs/11 §1). Ejemplo:
+#
+# - id: NFR-001
+#   type: performance   # performance | availability | security | privacy | accessibility | resilience | recovery
+#   requirement: Crear un pedido responde en < 300 ms (p95) con 50 req/s
+#   applies_to: [backend]
+#   use_cases: [UC-001]
+#   verified_by: Test de carga en staging
+[]

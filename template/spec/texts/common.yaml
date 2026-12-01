@@ -1,0 +1,9 @@
+# Textos visibles y mensajes de error compartidos por todo el producto (docs/11 §2.C).
+# Claves en inglés; textos en el idioma del cliente (FAC-003). Ejemplo:
+#
+# errors:
+#   STOCK_INSUFICIENTE: "No hay unidades suficientes para completar tu pedido."
+# ui:
+#   common.retry_button: "Reintentar"
+errors: {}
+ui: {}

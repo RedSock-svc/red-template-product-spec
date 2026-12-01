@@ -1,0 +1,61 @@
+# Línea base NFR-BASE: requisitos no funcionales que cumplen todos los productos.
+# Archivo gestionado por la plantilla (managed-files.txt): no lo edites aquí.
+# Para endurecer o completar un requisito, añade un NFR-XXX en non-functional.yaml.
+# Contrato: nfr.schema.json de red-factory (docs/11 §1).
+
+- id: NFR-BASE-001
+  type: security
+  requirement: Todo el tráfico de red, externo e interno, viaja cifrado con TLS 1.2 o superior.
+  applies_to: ["*"]
+  use_cases: ["*"]
+  verified_by: Configuración de despliegue revisada por la plantilla y escaneo IaC en CI
+
+- id: NFR-BASE-002
+  type: security
+  requirement: >-
+    La autenticación se delega en un proveedor OpenID Connect gestionado; el producto no
+    guarda contraseñas propias y el personal interno usa MFA.
+  applies_to: ["*"]
+  use_cases: ["*"]
+  verified_by: Test de arquitectura sin almacenamiento de contraseñas y revisión del proveedor OIDC
+
+- id: NFR-BASE-003
+  type: security
+  requirement: >-
+    Toda operación de backend exige una regla de autorización explícita y se deniega por
+    defecto; cada operación protegida tiene un escenario Gherkin de acceso denegado.
+  applies_to: ["*"]
+  use_cases: ["*"]
+  verified_by: Test de arquitectura y escenarios negativos en acceptance.feature
+
+- id: NFR-BASE-004
+  type: security
+  requirement: Ningún secreto ni credencial se guarda en el repositorio de código.
+  applies_to: ["*"]
+  use_cases: ["*"]
+  verified_by: Escaneo de secretos en CI sobre cada PR
+
+- id: NFR-BASE-005
+  type: privacy
+  requirement: Los logs no contienen datos de clase personal ni sensitive sin enmascarar.
+  applies_to: ["*"]
+  use_cases: ["*"]
+  verified_by: Filtro de enmascaramiento de la plantilla y test que lo comprueba
+
+- id: NFR-BASE-006
+  type: accessibility
+  requirement: >-
+    Las pantallas no presentan infracciones de accesibilidad de impacto serio o crítico
+    según axe.
+  applies_to: ["kind:web", "kind:mobile"]
+  use_cases: ["*"]
+  verified_by: Comprobación axe dentro de los tests de aceptación de interfaz
+
+- id: NFR-BASE-007
+  type: recovery
+  requirement: >-
+    Los datos persistentes tienen copia de seguridad diaria y la restauración se prueba al
+    menos una vez antes de la primera salida a producción.
+  applies_to: ["*"]
+  use_cases: ["*"]
+  verified_by: Registro de la prueba de restauración en docs/
