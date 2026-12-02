@@ -13,7 +13,7 @@ factory product init demo --mode solo --profile standard --owner product:<usuari
 ## Uso manual (solo para probar la plantilla)
 
 ```powershell
-uvx copier copy --vcs-ref v0.1.0 gh:RedSock-svc/red-template-product-spec demo-spec
+uvx copier copy --vcs-ref v0.2.0 gh:RedSock-svc/red-template-product-spec demo-spec
 ```
 
 Copier pregunta los datos del producto. Después, valida y completa el resultado con `factory skills sync` dentro de `demo-spec`.
@@ -24,7 +24,10 @@ Copier pregunta los datos del producto. Después, valida y completa el resultado
 |---|---|
 | `copier.yml` | Preguntas: `product`, `mode`, `profile`, `owners_*` y `factory_version` |
 | `managed-files.txt` | Archivos que el producto no edita a mano (solo cambian con `copier update`) |
-| `template/` | Lo que se copia a cada `<producto>-spec` |
+| `template/` | Lo que se copia a cada `<producto>-spec`, incluido su CI `.github/workflows/spec.yml` |
+| `.github/workflows/ci-template.yml` | CI de la plantilla: genera una spec con copier y comprueba que pasa `factory check spec` |
+
+El CI de la plantilla y el de cada producto necesitan la variable `FACTORY_READER_CLIENT_ID` y el secreto `FACTORY_READER_PRIVATE_KEY` de la App `red-factory-reader` (guía F2 de `red-factory`).
 
 Las decisiones de diseño están en [red-factory/docs](https://github.com/RedSock-svc/red-factory/tree/main/docs): doc 12 §3 y la guía de la Fase 1.
 

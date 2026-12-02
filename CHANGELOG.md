@@ -6,6 +6,21 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-02
+
+Fase 2 de Red Factory (publicar la spec): cada `<producto>-spec` revisa su spec en el CI y publica sus versiones al fusionar.
+
+### Added
+
+- `.github/workflows/spec.yml` en cada producto: llama a `flow-spec.yml@v0.3.0` de `red-factory` (`factory check spec` en los PR, `factory spec release` en `main`). Se repite al cambiar el título o la etiqueta `light-clarification`.
+- `.github/workflows/ci-template.yml`: genera una spec con copier desde el commit del PR (solo/standard y scale/regulated), la revisa con `factory check spec` y comprueba que `spec.yml` usa la misma versión que `factory_version`.
+- `AGENTS.md` del producto: `factory check spec` y cómo se publican las versiones.
+
+### Changed
+
+- `factory_version` por defecto pasa a `0.3.0`.
+- `managed-files.txt` incluye `.github/workflows/spec.yml`.
+
 ## [0.1.0] - 2026-12-01
 
 Primera versión (Fase 1 de Red Factory).
@@ -19,5 +34,6 @@ Primera versión (Fase 1 de Red Factory).
 - Plantillas de caso de uso, escenarios Gherkin y ADR en `docs/templates/`.
 - `managed-files.txt` con los archivos gestionados por la plantilla.
 
-[Unreleased]: https://github.com/RedSock-svc/red-template-product-spec/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/RedSock-svc/red-template-product-spec/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/RedSock-svc/red-template-product-spec/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/RedSock-svc/red-template-product-spec/releases/tag/v0.1.0

@@ -1,0 +1,93 @@
+# CI de la plantilla: genera un <producto>-spec con copier desde este commit y
+# comprueba que `factory check spec` lo acepta tal cual sale.
+#
+# - Se prueban dos combinaciones: la mínima (solo/standard) y la que exige
+#   responsables de seguridad (scale/regulated).
+# - `factory` se instala a la versión que declara el product.yaml generado (default de
+#   `factory_version` en copier.yml), con el token de la App red-factory-reader.
+# - La versión de `flow-spec.yml@vX.Y.Z` que fija spec.yml debe ser esa misma versión.
+name: ci-template
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-template-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  generate:
+    name: generar y revisar (${{ matrix.mode }}/${{ matrix.profile }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - mode: solo
+            profile: standard
+            security: ""
+          - mode: scale
+            profile: regulated
+            security: "[marta]"
+    steps:
+      - name: Descargar la plantilla
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Instalar uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.13.10"
+
+      - name: Generar demo-spec desde este commit
+        env:
+          MODE: ${{ matrix.mode }}
+          PROFILE: ${{ matrix.profile }}
+          SECURITY: ${{ matrix.security }}
+        run: |
+          args=(--vcs-ref HEAD --defaults
+            --data product=demo --data "mode=${MODE}" --data "profile=${PROFILE}"
+            --data "owners_product=[ana]" --data "owners_tech_lead=[luis]")
+          if [ -n "${SECURITY}" ]; then
+            args+=(--data "owners_security=${SECURITY}")
+          fi
+          uvx --from copier==9.19.1 copier copy "${args[@]}" . "${RUNNER_TEMP}/demo-spec"
+          echo "SPEC=${RUNNER_TEMP}/demo-spec" >> "${GITHUB_ENV}"
+
+      - name: Token de lectura de red-factory
+        id: reader
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        with:
+          client-id: ${{ vars.FACTORY_READER_CLIENT_ID }}
+          private-key: ${{ secrets.FACTORY_READER_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: red-factory
+
+      - name: Instalar factory (versión del product.yaml generado)
+        id: factory
+        uses: RedSock-svc/red-factory/.github/actions/setup-factory@v0.3.0
+        with:
+          token: ${{ steps.reader.outputs.token }}
+          path: ${{ env.SPEC }}
+
+      - name: Revisar la spec generada
+        run: factory check spec --path "${SPEC}"
+
+      - name: spec.yml usa flow-spec.yml de la misma versión que factory_version
+        env:
+          VERSION: ${{ steps.factory.outputs.version }}
+        run: |
+          workflow="${SPEC}/.github/workflows/spec.yml"
+          expected="RedSock-svc/red-factory/.github/workflows/flow-spec.yml@v${VERSION}"
+          if ! grep -qF "uses: ${expected}" "${workflow}"; then
+            echo "::error::${workflow} debe usar ${expected} (factory_version de copier.yml)."
+            exit 1
+          fi
+          echo "OK: ${expected}"

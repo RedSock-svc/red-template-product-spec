@@ -1,0 +1,36 @@
+# CI de la spec. Gestionado por red-template-product-spec: no se edita a mano
+# (cambia con `copier update`). Toda la lógica vive en red-factory:
+#
+# - En un PR: `factory check spec` contra la rama base, con el título del PR y
+#   `--light-clarification` si el PR lleva esa etiqueta.
+# - Al fusionar en `main`: `factory spec release` publica el tag vX.Y.Z de la spec.
+#
+# Necesita en este repo la variable FACTORY_READER_CLIENT_ID y el secreto
+# FACTORY_READER_PRIVATE_KEY (App red-factory-reader, guía F2 de red-factory).
+name: spec
+
+on:
+  pull_request:
+    # labeled/unlabeled: repetir el check al poner o quitar `light-clarification`.
+    # edited: repetir el check al cambiar el título del PR.
+    types: [opened, synchronize, reopened, edited, labeled, unlabeled]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: spec-${{ github.ref }}
+  # En un PR solo importa el último cambio; en main nunca se corta una publicación.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  spec:
+    permissions:
+      contents: write # solo lo usa el job `release` en main; el check de PR baja a lectura
+    uses: RedSock-svc/red-factory/.github/workflows/flow-spec.yml@v0.3.0
+    with:
+      reader_client_id: ${{ vars.FACTORY_READER_CLIENT_ID }}
+    secrets:
+      FACTORY_READER_PRIVATE_KEY: ${{ secrets.FACTORY_READER_PRIVATE_KEY }}
