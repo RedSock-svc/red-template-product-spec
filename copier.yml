@@ -45,4 +45,4 @@ owners_security:
 factory_version:
   type: str
   help: Versión de red-factory que crea el producto (`factory product init` pasa la suya)
-  default: "0.2.0"
+  default: "0.3.0"

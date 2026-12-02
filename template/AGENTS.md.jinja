@@ -34,7 +34,7 @@ Carpetas, claves YAML e identificadores (`UC-`, `BR-`, `NFR-`, `ADR-`) en inglé
 
 ## Archivos que no se editan a mano
 
-- `spec/requirements/base.yaml` y `docs/templates/`: los gestiona la plantilla `red-template-product-spec`.
+- `spec/requirements/base.yaml`, `docs/templates/` y `.github/workflows/spec.yml`: los gestiona la plantilla `red-template-product-spec`.
 - `.agents/`: lo sincroniza `factory skills sync` desde `red-factory`.
 - `.copier-answers.yml`: lo gestiona copier.
 
@@ -48,4 +48,7 @@ Carpetas, claves YAML e identificadores (`UC-`, `BR-`, `NFR-`, `ADR-`) en inglé
 
 ```powershell
 factory skills sync
+factory check spec
 ```
+
+`factory check spec` funciona sin conexión. El CI (`.github/workflows/spec.yml`) lo repite en cada PR contra la rama base y, al fusionar en `main`, publica el tag `vX.Y.Z` de la spec según el título del PR (Conventional Commits: `feat:` sube la minor; `fix:`, `docs:` y `revert:` la patch; `!` la major).
