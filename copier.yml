@@ -45,4 +45,10 @@ owners_security:
 factory_version:
   type: str
   help: Versión de red-factory que crea el producto (`factory product init` pasa la suya)
-  default: "0.3.0"
+  default: "0.4.0"
+  # También fija `flow-spec.yml@v<versión>` en spec.yml: tiene que ser un tag que exista.
+  validator: >-
+    {% if factory_version.split('.') | length != 3
+       or not factory_version.replace('.', '').isdigit() %}
+    Usa el formato X.Y.Z, sin la v delante (ej. 0.4.0)
+    {% endif %}

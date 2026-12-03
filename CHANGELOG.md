@@ -6,6 +6,13 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-03
+
+### Changed
+
+- `spec.yml` ya no fija `flow-spec.yml@v0.3.0` a mano: usa `@v<factory_version>`, la misma versión de `product.yaml`. Un producto que pasa a otra versión de `factory` con `copier update` cambia también de flujo. En la plantilla el archivo pasa a ser `spec.yml.jinja`; las expresiones `${{ }}` de GitHub Actions van entre `{% raw %}` y `{% endraw %}`.
+- `factory_version` por defecto pasa a `0.4.0` y se valida que tenga el formato `X.Y.Z` (sin `v`), porque también forma el tag de `flow-spec.yml`.
+
 ## [0.2.0] - 2026-12-02
 
 Fase 2 de Red Factory (publicar la spec): cada `<producto>-spec` revisa su spec en el CI y publica sus versiones al fusionar.
@@ -34,6 +41,7 @@ Primera versión (Fase 1 de Red Factory).
 - Plantillas de caso de uso, escenarios Gherkin y ADR en `docs/templates/`.
 - `managed-files.txt` con los archivos gestionados por la plantilla.
 
-[Unreleased]: https://github.com/RedSock-svc/red-template-product-spec/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/RedSock-svc/red-template-product-spec/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/RedSock-svc/red-template-product-spec/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/RedSock-svc/red-template-product-spec/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/RedSock-svc/red-template-product-spec/releases/tag/v0.1.0

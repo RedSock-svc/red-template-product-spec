@@ -13,7 +13,7 @@ factory product init demo --mode solo --profile standard --owner product:<usuari
 ## Uso manual (solo para probar la plantilla)
 
 ```powershell
-uvx copier copy --vcs-ref v0.2.0 gh:RedSock-svc/red-template-product-spec demo-spec
+uvx copier copy --vcs-ref v0.3.0 gh:RedSock-svc/red-template-product-spec demo-spec
 ```
 
 Copier pregunta los datos del producto. Después, valida y completa el resultado con `factory skills sync` dentro de `demo-spec`.
@@ -24,8 +24,14 @@ Copier pregunta los datos del producto. Después, valida y completa el resultado
 |---|---|
 | `copier.yml` | Preguntas: `product`, `mode`, `profile`, `owners_*` y `factory_version` |
 | `managed-files.txt` | Archivos que el producto no edita a mano (solo cambian con `copier update`) |
-| `template/` | Lo que se copia a cada `<producto>-spec`, incluido su CI `.github/workflows/spec.yml` |
+| `template/` | Lo que se copia a cada `<producto>-spec`, incluido su CI `.github/workflows/spec.yml` (sale de `spec.yml.jinja`) |
 | `.github/workflows/ci-template.yml` | CI de la plantilla: genera una spec con copier y comprueba que pasa `factory check spec` |
+
+## La versión de `factory` en el CI del producto
+
+`spec.yml` llama a `flow-spec.yml@v<factory_version>` de `red-factory`: la versión sale de la respuesta `factory_version`, la misma que va a `product.yaml`. Así, cuando un producto pasa a otra versión de `factory` con `copier update --data factory_version=X.Y.Z`, su CI pasa también al flujo de esa versión.
+
+`spec.yml.jinja` es una plantilla Jinja, y Jinja usa las mismas llaves `{{ }}` que las expresiones `${{ }}` de GitHub Actions. Por eso todo el archivo va entre `{% raw %}` y `{% endraw %}`, salvo la línea `uses:`. Si añades otra línea con `{{ }}` de copier, déjala también fuera del bloque `raw`.
 
 El CI de la plantilla y el de cada producto necesitan la variable `FACTORY_READER_CLIENT_ID` y el secreto `FACTORY_READER_PRIVATE_KEY` de la App `red-factory-reader` (guía F2 de `red-factory`).
 
