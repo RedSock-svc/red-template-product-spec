@@ -1,0 +1,16 @@
+# Textos visibles y mensajes de error del módulo (doc 11 §2.C de red-factory).
+# Claves en inglés y únicas en todo el producto; textos en el idioma del cliente (FAC-003).
+# Cada código de error que llega a web o mobile tiene aquí su texto. Ejemplo:
+#
+# errors:
+#   STOCK_INSUFICIENTE: "No hay unidades suficientes para completar tu pedido."
+# ui:
+#   orders.confirm_button: "Confirmar pedido"
+# notifications:                 # avisos que envía el producto; el caso de uso los cita
+#   orders.confirmed:
+#     channels: [email, push]     # email | push | sms | in_app
+#     to: customer                # id del rol que la recibe
+#     subject: "Tu pedido {order_number} está confirmado"   # obligatorio con email
+#     body: "Hemos recibido tu pedido {order_number}."
+errors: {}
+ui: {}

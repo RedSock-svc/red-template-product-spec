@@ -1,4 +1,6 @@
-# Textos visibles y mensajes de error compartidos por todo el producto (docs/11 §2.C).
+# Textos visibles y mensajes de error comunes a varios módulos (doc 11 §2.C de red-factory).
+# Los de un solo módulo van en spec/modules/<modulo>/texts.yaml. Las claves son únicas en
+# todo el producto.
 # Claves en inglés; textos en el idioma del cliente (FAC-003). Ejemplo:
 #
 # errors:

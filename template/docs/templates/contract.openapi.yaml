@@ -1,0 +1,67 @@
+# Contrato OpenAPI: cópialo a spec/contracts/<nombre>.v1.openapi.yaml (doc 11 §2.C y §2.G
+# de red-factory) y regístralo en product.yaml (exposes de quien lo sirve, consumes de quien
+# lo usa). Un cambio incompatible es un archivo nuevo v2: nunca se rompe uno publicado.
+openapi: 3.1.0
+info:
+  title: Nombre de la API
+  version: 1.0.0
+security:
+  - oidc: []  # todo exige identificarse (NFR-BASE-002) salvo lo que diga `security: []`
+paths:
+  /recursos:
+    post:
+      operationId: createResource
+      summary: Crear un recurso
+      # Quién puede llamarla: ids de spec/roles.yaml, o [anonymous] (con security: []).
+      # Lo que no se declara se deniega (NFR-BASE-003).
+      x-roles: [customer]
+      # Códigos de error de la operación: si llegan a web o mobile, cada uno tiene su texto
+      # en un texts.yaml (el del módulo o spec/texts.yaml) bajo errors.<CODIGO>.
+      x-error-codes: [CODIGO_DE_ERROR]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ResourceInput"
+      responses:
+        "201":
+          description: Recurso creado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Resource"
+        "409":
+          description: No se cumple una regla de negocio
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+components:
+  securitySchemes:
+    oidc:
+      type: openIdConnect
+      openIdConnectUrl: https://auth.example.invalid/.well-known/openid-configuration
+  schemas:
+    ResourceInput:
+      type: object
+      required: [name]
+      properties:
+        name:
+          type: string
+    Resource:
+      type: object
+      required: [id, name]
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+    ErrorResponse:
+      type: object
+      required: [code]
+      properties:
+        code:
+          type: string
+          description: Código de error; su texto está en un texts.yaml bajo errors.<CODIGO>.
