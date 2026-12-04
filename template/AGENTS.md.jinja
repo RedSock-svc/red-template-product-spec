@@ -16,17 +16,31 @@ La especificación de **{{ product }}**: define **qué** debe construirse, no c�
 
 ```text
 product.yaml                manifiesto del producto
-spec/use-cases/UC-XXX-*/    use-case.md + acceptance.feature (+ interface.md si hay UI)
-spec/domain/                glossary.md y entidades con la clase de cada dato
-spec/rules/                 reglas de negocio (### BR-XXX · título)
-spec/texts/                 textos visibles y mensajes de error
-spec/contracts/             APIs y eventos (<nombre>.vN.openapi.yaml / .asyncapi.yaml)
+spec/glossary.md            vocabulario del negocio
+spec/roles.yaml             quién usa el producto (los actor y los x-roles)
+spec/texts.yaml             textos y errores comunes a varios módulos
+spec/modules/<modulo>/      todo lo de un área de negocio (kebab-case, en inglés):
+  domain.md                   entidades, clase de cada dato, estados y transiciones
+  rules.md                    reglas de negocio (### BR-XXX · título)
+  texts.yaml                  textos visibles y mensajes de error
+  navigation.md               pantallas del módulo, si hay web o mobile
+  use-cases/UC-XXX-*/         use-case.md + acceptance.feature (+ interface.md si hay UI)
+spec/contracts/             APIs y eventos (<nombre>.vN.openapi.yaml / .asyncapi.yaml), con x-roles
 spec/requirements/          base.yaml (NFR-BASE, gestionado) y non-functional.yaml (NFR-XXX)
-docs/                       architecture.md, adr/, security/threats.md, incidents/, templates/
+docs/                       architecture.md (visión y alcance), adr/, security/threats.md, incidents/, templates/
 e2e/                        tests Playwright de los escenarios @e2e
 ```
 
-Para un caso de uso nuevo, copia `docs/templates/use-case.md` y `docs/templates/acceptance.feature` en `spec/use-cases/UC-XXX-<nombre>/`.
+Las plantillas de `docs/templates/` se copian por carpetas:
+
+- **Módulo nuevo:** `docs/templates/module/` → `spec/modules/<modulo>/`.
+- **Caso de uso nuevo:** `docs/templates/use-case/` → `spec/modules/<modulo>/use-cases/UC-XXX-<nombre>/`. Su `actor` es un rol de `spec/roles.yaml` y su `module`, el nombre de la carpeta del módulo.
+- **Pantallas (solo si hay web o mobile):** `docs/templates/screens/interface.md` a la carpeta del caso de uso y `navigation.md` a la del módulo.
+- **Contrato nuevo:** `docs/templates/contract.openapi.yaml` (API) o `contract.asyncapi.yaml` (eventos) → `spec/contracts/<nombre>.v1.<openapi|asyncapi>.yaml`.
+
+Un proceso sin persona (cron, worker) es un caso de uso con un actor de tipo `system` en `spec/roles.yaml` y un `trigger` (horario o evento). Los avisos (email, push, SMS) van en `notifications:` de un `texts.yaml` y el caso de uso que los envía los cita.
+
+Los identificadores (`UC-`, `BR-`, pantallas y claves de texto) son únicos en todo el producto, no solo en su módulo.
 
 ## Idioma
 

@@ -6,6 +6,24 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Unreleased]
 
+La spec se organiza por módulos de negocio (FAC-006 de `red-factory`). Necesita `factory` 0.5.0, que además revisa roles, permisos, estados, eventos, procesos sin persona, notificaciones, pantallas y navegación (doc 11 §2.C y §2.G–K).
+
+### Added
+
+- `spec/modules/`: un módulo por área de negocio, con `domain.md`, `rules.md`, `texts.yaml`, `navigation.md` (si hay pantallas) y `use-cases/`.
+- `spec/roles.yaml`: los roles del producto (vacío al nacer). El `actor` de cada caso de uso es uno de ellos y los contratos los citan en `x-roles`.
+- Plantillas por carpetas en `docs/templates/`: `module/` (dominio con estados y transiciones, reglas y textos), `use-case/` (caso de uso y escenarios) y `screens/` (interfaz con sus 4 estados y navegación). También `contract.openapi.yaml`, con `x-roles`, `x-error-codes`, `ErrorResponse` y OpenID Connect, y `contract.asyncapi.yaml` (AsyncAPI 3) para los eventos.
+- La cabecera del caso de uso trae `trigger` (procesos sin persona) y `notifications`; las transiciones, la columna `Emite`, y `texts.yaml`, el ejemplo de `notifications:`. `roles.yaml` explica el tipo `system`.
+- `docs/architecture.md`: secciones de alcance (incluido y fuera de alcance), roles y pantallas.
+- `ci-template.yml` copia las plantillas de módulo y de contrato a la spec generada y comprueba que pasan `factory check spec`.
+
+### Changed
+
+- **Estructura nueva:** `spec/domain/glossary.md` pasa a `spec/glossary.md` y `spec/texts/common.yaml` a `spec/texts.yaml`. Desaparecen `spec/use-cases/`, `spec/domain/`, `spec/rules/` y `spec/texts/`. Un producto existente se migra a mano siguiendo FAC-006 antes del `copier update`.
+- Las plantillas de caso de uso y escenarios pasan a `docs/templates/use-case/`.
+- `factory_version` por defecto pasa a `0.5.0`.
+- `AGENTS.md` del producto explica la estructura por módulos y cómo copiar las plantillas.
+
 ## [0.3.1] - 2026-12-04
 
 ### Fixed

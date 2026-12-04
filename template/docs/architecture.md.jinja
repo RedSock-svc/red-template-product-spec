@@ -11,6 +11,20 @@ Mapa vivo del producto: se actualiza en el mismo PR que cambia componentes, cont
 
 _Qué problema resuelve el producto y para quién, en dos o tres frases._
 
+## Alcance
+
+### Incluido
+
+_Lo que el producto hace en su primera versión: los casos de uso candidatos._
+
+### Fuera de alcance
+
+_Lo que no hará, a propósito, para que nadie lo implemente "por si acaso"._
+
+## Roles
+
+Quién usa el producto. Se declaran en `spec/roles.yaml`: son los `actor` de los casos de uso y los `x-roles` de los contratos.
+
 ## Componentes
 
 Todavía no hay componentes. Se declaran en `product.yaml` y se crean con `factory component add` (Fase 3).
@@ -21,7 +35,11 @@ Ninguno por ahora. Cada externo se declara en `external:` de `product.yaml`, con
 
 ## Contratos
 
-Ninguno por ahora. Viven en `spec/contracts/` con el nombre `<nombre>.v<N>.<openapi|asyncapi>.yaml`.
+Ninguno por ahora. Viven en `spec/contracts/` con el nombre `<nombre>.v<N>.<openapi|asyncapi>.yaml`. Cada operación declara en `x-roles` quién puede llamarla; para uno nuevo, copia `docs/templates/contract.openapi.yaml`.
+
+## Pantallas
+
+Si hay componentes `web` o `mobile`, cada módulo lista sus pantallas en `spec/modules/<modulo>/navigation.md` (plantilla en `docs/templates/screens/`).
 
 ## Decisiones
 

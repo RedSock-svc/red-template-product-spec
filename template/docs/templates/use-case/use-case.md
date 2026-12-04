@@ -8,6 +8,8 @@ flag: null
 rules: []
 requirements: []
 contracts: []
+trigger: null          # solo si el actor es un rol system: {schedule: "0 3 * * *"} o {event: <contrato>#<Mensaje>}
+notifications: []      # claves de notifications: de un texts.yaml que envía este caso de uso
 ---
 
 ## Objetivo
@@ -21,7 +23,7 @@ Qué consigue el actor y por qué le importa, en una o dos frases.
 
 ## Flujos alternativos y errores
 
-- **Caso de error:** qué ocurre y qué código de error devuelve (definido en `spec/texts/`).
+- **Caso de error:** qué ocurre y qué código de error devuelve (con su texto en el `texts.yaml` del módulo).
 
 ## Preguntas abiertas
 

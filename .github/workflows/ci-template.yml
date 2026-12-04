@@ -6,6 +6,7 @@
 # - `factory` se instala a la versión que declara el product.yaml generado (default de
 #   `factory_version` en copier.yml), con el token de la App red-factory-reader.
 # - La versión de `flow-spec.yml@vX.Y.Z` que fija spec.yml debe ser esa misma versión.
+# - Las plantillas de docs/templates que se copian tal cual a spec/ también pasan la revisión.
 name: ci-template
 
 on:
@@ -79,6 +80,17 @@ jobs:
 
       - name: Revisar la spec generada
         run: factory check spec --path "${SPEC}"
+
+      - name: Las plantillas de módulo y de contratos pasan factory check spec
+        run: |
+          cd "${SPEC}"
+          cp -r docs/templates/module spec/modules/example
+          cp docs/templates/contract.openapi.yaml spec/contracts/example-api.v1.openapi.yaml
+          cp docs/templates/contract.asyncapi.yaml spec/contracts/example-events.v1.asyncapi.yaml
+          # El contrato de ejemplo cita el rol `customer` en x-roles.
+          printf '%s\n' '- id: customer' '  name: Cliente' '  audience: customer' \
+            '  description: Ejemplo.' > spec/roles.yaml
+          factory check spec
 
       - name: spec.yml usa flow-spec.yml de la misma versión que factory_version
         env:

@@ -1,0 +1,33 @@
+# Contrato de eventos: cópialo a spec/contracts/<nombre>.v1.asyncapi.yaml (doc 11 §2.H y §2.K
+# de red-factory) y regístralo en product.yaml (exposes de quien publica, consumes de quien
+# escucha). Las transiciones (columna Emite) y los trigger de los procesos citan cada mensaje
+# como <nombre>.v1#<Mensaje>. Un cambio incompatible es un archivo nuevo v2.
+asyncapi: 3.0.0
+info:
+  title: Eventos de nombre-del-modulo
+  version: 1.0.0
+channels:
+  resources:
+    address: resources
+    messages:
+      ResourceCreated:
+        $ref: "#/components/messages/ResourceCreated"
+operations:
+  publishResourceCreated:
+    action: send
+    channel:
+      $ref: "#/channels/resources"
+components:
+  messages:
+    ResourceCreated:
+      summary: Se ha creado un recurso
+      payload:
+        type: object
+        required: [id, occurred_at]
+        properties:
+          id:
+            type: string
+            format: uuid
+          occurred_at:
+            type: string
+            format: date-time
