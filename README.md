@@ -13,7 +13,7 @@ factory product init demo --mode solo --profile standard --owner product:<usuari
 ## Uso manual (solo para probar la plantilla)
 
 ```powershell
-uvx copier copy --vcs-ref v0.3.0 gh:RedSock-svc/red-template-product-spec demo-spec
+uvx copier copy --vcs-ref v0.3.1 gh:RedSock-svc/red-template-product-spec demo-spec
 ```
 
 Copier pregunta los datos del producto. Después, valida y completa el resultado con `factory skills sync` dentro de `demo-spec`.
