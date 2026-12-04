@@ -6,6 +6,8 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-04
+
 La spec se organiza por módulos de negocio (FAC-006 de `red-factory`). Necesita `factory` 0.5.0, que además revisa roles, permisos, estados, eventos, procesos sin persona, notificaciones, pantallas y navegación (doc 11 §2.C y §2.G–K).
 
 ### Added
@@ -65,7 +67,8 @@ Primera versión (Fase 1 de Red Factory).
 - Plantillas de caso de uso, escenarios Gherkin y ADR en `docs/templates/`.
 - `managed-files.txt` con los archivos gestionados por la plantilla.
 
-[Unreleased]: https://github.com/RedSock-svc/red-template-product-spec/compare/v0.3.1...HEAD
+[Unreleased]: https://github.com/RedSock-svc/red-template-product-spec/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/RedSock-svc/red-template-product-spec/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/RedSock-svc/red-template-product-spec/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/RedSock-svc/red-template-product-spec/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/RedSock-svc/red-template-product-spec/compare/v0.1.0...v0.2.0
