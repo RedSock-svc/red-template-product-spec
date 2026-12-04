@@ -6,6 +6,10 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Unreleased]
 
+### Fixed
+
+- El `.gitignore` del producto ignora las carpetas de los editores (`.idea/` y `.vscode/`), igual que el resto de repos. Antes podían acabar en el repositorio con un `git add .`.
+
 ## [0.3.0] - 2026-12-03
 
 ### Changed
