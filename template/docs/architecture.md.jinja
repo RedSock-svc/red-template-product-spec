@@ -23,11 +23,11 @@ _Lo que no hará, a propósito, para que nadie lo implemente "por si acaso"._
 
 ## Roles
 
-Quién usa el producto. Se declaran en `spec/roles.yaml`: son los `actor` de los casos de uso y los `x-roles` de los contratos.
+Quién usa el producto. Se declaran en `spec/roles.yaml`: los citan los `actors` de los casos de uso y los `x-roles` de los contratos.
 
 ## Componentes
 
-Todavía no hay componentes. Se declaran en `product.yaml` y se crean con `factory component add` (Fase 3).
+Todavía no hay componentes. Se crean con `factory component add`, que los declara en `product.yaml` con las `capabilities` de su plantilla.
 
 ## Sistemas y productos externos
 
@@ -39,7 +39,7 @@ Ninguno por ahora. Viven en `spec/contracts/` con el nombre `<nombre>.v<N>.<open
 
 ## Pantallas
 
-Si hay componentes `web` o `mobile`, cada módulo lista sus pantallas en `spec/modules/<modulo>/navigation.md` (plantilla en `docs/templates/screens/`).
+Si algún componente tiene la capacidad `ui`, cada módulo lista sus pantallas en `spec/modules/<modulo>/navigation.md` (plantilla en `docs/templates/screens/`).
 
 ## Decisiones
 
