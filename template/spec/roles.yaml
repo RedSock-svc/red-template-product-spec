@@ -1,13 +1,11 @@
 # Roles de quien usa el producto (doc 11 §2.G de red-factory). Contrato: roles.schema.json.
-# El `actor` de cada caso de uso es el `name` de un rol, y cada operación de los contratos
-# propios declara en `x-roles` los `id` que pueden llamarla. Ejemplo:
+# Obligatorio, con al menos un rol, en cuanto algún componente tiene la capacidad ui o http.
+# Los `actors` de los casos de uso ({role: <id>}) y los `x-roles` de los contratos citan el
+# `id`. Un proceso sin persona (cron, evento, webhook) no necesita rol: va en `actors`.
+# Ejemplo:
 #
 # - id: customer              # en inglés y kebab-case; `anonymous` está reservado
-#   name: Cliente             # cómo lo llama el negocio: es el `actor` de los casos de uso
+#   name: Cliente             # cómo lo llama el negocio
 #   audience: customer        # customer | staff (personal interno, con MFA: NFR-BASE-002) | system
 #   description: Compra en la tienda y consulta sus pedidos.
-# - id: scheduler             # un proceso sin persona (cron, worker): sus casos de uso llevan trigger
-#   name: Planificador
-#   audience: system
-#   description: Procesos programados del producto.
 []

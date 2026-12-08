@@ -15,7 +15,7 @@ paths:
       # Quién puede llamarla: ids de spec/roles.yaml, o [anonymous] (con security: []).
       # Lo que no se declara se deniega (NFR-BASE-003).
       x-roles: [customer]
-      # Códigos de error de la operación: si llegan a web o mobile, cada uno tiene su texto
+      # Códigos de error de la operación: si los consume un componente con ui, cada uno tiene su texto
       # en un texts.yaml (el del módulo o spec/texts.yaml) bajo errors.<CODIGO>.
       x-error-codes: [CODIGO_DE_ERROR]
       requestBody:

@@ -6,6 +6,26 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Unreleased]
 
+La spec por capacidades (FAC-007 de `red-factory`). Necesita `factory` 0.7.0.
+
+### Added
+
+- Preguntas `locales` (idiomas del usuario final, `[es]` por defecto) y `with_e2e` (`false` por defecto) en `copier.yml`. Las responde `factory`: `product init` pasa `locales` y `with_e2e=true` si algún componente tiene `ui`, y `component add` activa `with_e2e` con el primer componente con `ui`.
+- `product.yaml` escribe `locales`.
+- `ci-template.yml` prueba una combinación con dos idiomas y `e2e/`, comprueba que `e2e/` solo llega con `with_e2e`, y pasa `factory check spec` sobre las plantillas de caso de uso, interfaz y navegación rellenadas (`.github/scripts/check-use-case-templates.sh`).
+
+### Changed
+
+- **Incompatible:** `e2e/` es condicional (`{% if with_e2e %}e2e{% endif %}`): una spec sin componentes con `ui` ya no la trae.
+- **Incompatible:** `spec/requirements/base.yaml` aplica por capacidad: `NFR-BASE-006` (accesibilidad) a `capability:ui` y `NFR-BASE-007` (copias de seguridad) a `capability:stateful`.
+- **Incompatible:** plantillas de `docs/templates/` en el formato de FAC-007:
+  - `use-case/use-case.md`: `actors` (en lugar de `actor` y `trigger`), `publishes` y `status`.
+  - `use-case/acceptance.feature`: un escenario por componente (`@backend`, `@web`) y etiquetas libres.
+  - `screens/interface.md`: componente en el título si el nombre se repite, `Error` y `Éxito` como únicos estados obligatorios, `Sin conexión` con `offline` y la tabla de permisos con `device`.
+  - `screens/navigation.md`: columna `Tipo` y `Ruta` opcional.
+- `roles.yaml`, `texts.yaml`, `AGENTS.md`, `docs/architecture.md` y los comentarios de los contratos hablan de capacidades, `actors` e idiomas, no de `kind` ni de `actor`/`trigger`.
+- `factory_version` por defecto pasa a `0.7.0`.
+
 ## [0.4.0] - 2026-12-04
 
 La spec se organiza por módulos de negocio (FAC-006 de `red-factory`). Necesita `factory` 0.5.0, que además revisa roles, permisos, estados, eventos, procesos sin persona, notificaciones, pantallas y navegación (doc 11 §2.C y §2.G–K).
