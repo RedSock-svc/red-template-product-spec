@@ -6,6 +6,13 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Unreleased]
 
+Cobertura de errores y de acceso denegado en los escenarios (`factory` 0.9.0).
+
+### Changed
+
+- `docs/templates/use-case/acceptance.feature` trae un escenario `@backend @access-denied` y explica la cobertura que exige `factory` 0.9.0: cada código de `x-error-codes` de los contratos en algún escenario, y al menos un `@access-denied` si el caso de uso usa una operación protegida (`NFR-BASE-003`).
+- `factory_version` por defecto pasa a `0.9.0`.
+
 ## [0.6.0] - 2026-12-09
 
 `architecture.md` sin duplicados (FAC-008 de `red-factory`). Necesita `factory` 0.8.1.
