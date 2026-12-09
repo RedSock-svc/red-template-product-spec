@@ -1,46 +1,95 @@
 # Arquitectura de {{ product }}
 
-Mapa vivo del producto: se actualiza en el mismo PR que cambia componentes, contratos o externos.
+> Componentes, roles, contratos y pantallas viven en [product.yaml](../product.yaml), [spec/roles.yaml](../spec/roles.yaml),
+> [spec/contracts/](../spec/contracts/) y `spec/modules/*/navigation.md`. Aquí solo va lo que no cabe en ellos.
 
-| Campo | Valor |
-|---|---|
-| Modo | `{{ mode }}` |
-| Perfil | `{{ profile }}` |
+<!--
+Estructura de FAC-008 (red-factory). Sustituye cada ‹rellenar: …›: desde el primer caso de uso,
+`factory check spec` (regla `architecture`) no admite ninguno y exige que aparezcan todos los
+externos, componentes, módulos y ADRs. Estos comentarios no se revisan: se pueden dejar.
+-->
 
-## Visión
+## 1. Visión
 
-_Qué problema resuelve el producto y para quién, en dos o tres frases._
+‹rellenar: el problema y para quién, en dos o tres frases›
 
-## Alcance
+**Métrica de éxito:** ‹rellenar: qué se mide y con qué umbral›
+**Guardarraíl:** ‹rellenar: qué no puede empeorar›
 
-### Incluido
+## 2. Alcance
 
-_Lo que el producto hace en su primera versión: los casos de uso candidatos._
+### Primer alcance
+
+‹rellenar: el recorrido mínimo, en una línea›
+
+<!--
+Casos de uso candidatos: una línea cada uno, sin id. Cuando se especifica, la línea se sustituye
+por un enlace: → [UC-001 · Nombre](../spec/modules/<módulo>/use-cases/UC-001-<nombre>/use-case.md)
+-->
+- ‹rellenar: caso de uso candidato: qué hace, en una frase›
+
+### Después
+
+- ‹rellenar: lo previsto, por etapas›
 
 ### Fuera de alcance
 
-_Lo que no hará, a propósito, para que nadie lo implemente "por si acaso"._
+- ‹rellenar: lo que no se hará, a propósito: por qué›
 
-## Roles
+## 3. Contexto
 
-Quién usa el producto. Se declaran en `spec/roles.yaml`: los citan los `actors` de los casos de uso y los `x-roles` de los contratos.
+<!-- Personas por el id de su rol, el producto y los externos. Los previstos, con línea discontinua (-.->). -->
+```mermaid
+flowchart LR
+  persona(("‹rellenar: rol›")) --> producto["{{ product }}"]
+```
 
-## Componentes
+<!--
+Una fila por externo de product.yaml (external) y por cada uno previsto.
+«Si no responde»: qué hace el producto cuando el externo falla. Estado: Declarado o Previsto.
+-->
+| Externo | Qué aporta | Si no responde | Estado |
+|---|---|---|---|
+| ‹rellenar: nombre› | ‹rellenar› | ‹rellenar› | Previsto |
 
-Todavía no hay componentes. Se crean con `factory component add`, que los declara en `product.yaml` con las `capabilities` de su plantilla.
+## 4. Módulos
 
-## Sistemas y productos externos
+<!--
+Una fila por módulo de modules (product.yaml), con su responsabilidad en una frase y el
+componente que guarda sus datos. El dueño del módulo va en product.yaml, no aquí.
+La rellena la skill specify-uc al crear cada módulo.
+-->
+| Módulo | Responsabilidad | Dueño de los datos |
+|---|---|---|
 
-Ninguno por ahora. Cada externo se declara en `external:` de `product.yaml`, con sus contratos en `spec/contracts/external/<sistema>/`.
+## 5. Componentes y comunicación
 
-## Contratos
+<!-- Quién llama a quién (http) y qué eventos viajan. Los previstos, con línea discontinua (-.->). -->
+```mermaid
+flowchart LR
+  %% ‹rellenar: componentes y cómo se comunican›
+```
 
-Ninguno por ahora. Viven en `spec/contracts/` con el nombre `<nombre>.v<N>.<openapi|asyncapi>.yaml`. Cada operación declara en `x-roles` quién puede llamarla; para uno nuevo, copia `docs/templates/contract.openapi.yaml`.
+<!-- Por qué existe cada componente, en una línea, incluidos los previstos. Sin kind, repositorio ni contratos. -->
+- ‹rellenar: componente: por qué existe›
+{% if mode != 'solo' or profile == 'regulated' %}
+## 6. Calidad y restricciones
 
-## Pantallas
+<!-- Los 3–5 atributos que mandan en el diseño, cada uno con su NFR-, y las restricciones legales, técnicas o de plazo. -->
+- ‹rellenar: atributo de calidad (NFR-XXX)›
+- ‹rellenar: restricción›
+{% endif %}{% if mode == 'scale' %}
+## 7. Entornos
 
-Si algún componente tiene la capacidad `ui`, cada módulo lista sus pantallas en `spec/modules/<modulo>/navigation.md` (plantilla en `docs/templates/screens/`).
+<!-- Solo lo que difiere de los entornos que da el perfil. -->
+‹rellenar: entornos y en qué difieren del perfil›
+{% endif %}
+## 8. Decisiones
 
-## Decisiones
+<!-- Una línea por ADR de docs/adr/: - [ADR-001 · Título](adr/ADR-001-<tema>.md): por qué, en una frase. Plantilla en docs/templates/adr.md. -->
 
-Las decisiones que afectan a más de un componente se registran como ADR en `docs/adr/` (`ADR-001-<tema>.md`), con la plantilla de `docs/templates/adr.md`.
+## 9. Riesgos y preguntas abiertas
+
+| Riesgo o pregunta | Impacto | {% if mode != 'solo' %}Dueño | {% endif %}Cuándo se decide |
+|---|---|---|{% if mode != 'solo' %}---|{% endif %}
+| ‹rellenar› | ‹rellenar› | {% if mode != 'solo' %}‹rellenar› | {% endif %}‹rellenar› |

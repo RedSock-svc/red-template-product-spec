@@ -107,6 +107,8 @@ jobs:
         run: |
           cd "${SPEC}"
           cp -r docs/templates/module spec/modules/example
+          # Cada módulo se declara en modules (FAC-008); owners es obligatorio desde team.
+          sed -i 's/^modules: {}.*$/modules: {example: {owners: [luis]}}/' product.yaml
           cp docs/templates/contract.openapi.yaml spec/contracts/example-api.v1.openapi.yaml
           cp docs/templates/contract.asyncapi.yaml spec/contracts/example-events.v1.asyncapi.yaml
           # El contrato de ejemplo cita el rol `customer` en x-roles.

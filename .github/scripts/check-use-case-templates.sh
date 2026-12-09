@@ -64,5 +64,14 @@ edit(
         "ui:\n  modulo.camera_reason: Para escanear.\n  modulo.camera_denied: Sin cámara.\n",
     ),
 )
+
+# Con un caso de uso, la regla architecture exige architecture.md rellenado (FAC-008): sin
+# marcas ‹rellenar› y con cada componente en «Componentes y comunicación».
+architecture = Path("docs/architecture.md")
+text = architecture.read_text(encoding="utf-8")
+text = text.replace("‹rellenar: componente: por qué existe›", "**`backend`** y **`web`**: ejemplo.")
+header = "| Módulo | Responsabilidad | Dueño de los datos |\n|---|---|---|\n"
+text = text.replace(header, header + "| `example` | Ejemplo. | `backend` |\n")
+architecture.write_text(re.sub(r"‹rellenar[^›]*›", "Ejemplo.", text), encoding="utf-8")
 PY
 factory check spec
