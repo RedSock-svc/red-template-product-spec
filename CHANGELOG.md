@@ -6,6 +6,19 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Unreleased]
 
+`architecture.md` sin duplicados (FAC-008 de `red-factory`). Necesita `factory` 0.8.1.
+
+### Added
+
+- `product.yaml` escribe `modules: {}`: cada módulo de `spec/modules/` se declara ahí, con sus `owners` desde `mode: team`. Activa la regla `architecture` de `factory check spec`.
+
+### Changed
+
+- **Incompatible:** `docs/architecture.md` con la estructura de FAC-008: Visión (con métrica de éxito y guardarraíl), Alcance, Contexto (diagrama `mermaid` y tabla de externos declarados y previstos), Módulos, Componentes y comunicación (diagrama `mermaid`), Calidad y restricciones (si el producto es `regulated` o no es `solo`), Entornos (en `scale`), Decisiones (índice de ADRs) y Riesgos y preguntas abiertas (con la columna Dueño desde `team`). Lo que hay que rellenar va marcado con `‹rellenar: …›`, y las guías en comentarios HTML. Desaparecen la tabla de modo y perfil y las secciones Roles, Componentes, Contratos y Pantallas, que copiaban `product.yaml`, `roles.yaml` y `navigation.md`.
+- `AGENTS.md` describe el nuevo `architecture.md`.
+- `factory_version` por defecto pasa a `0.8.1`.
+- `ci-template.yml` declara el módulo de ejemplo en `modules`, y `check-use-case-templates.sh` rellena `architecture.md` antes de revisar el caso de uso de ejemplo.
+
 ## [0.5.0] - 2026-12-08
 
 La spec por capacidades (FAC-007 de `red-factory`). Necesita `factory` 0.7.0.
