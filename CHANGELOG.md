@@ -6,6 +6,8 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-09
+
 Cobertura de errores y de acceso denegado en los escenarios (`factory` 0.9.0).
 
 ### Changed
@@ -111,7 +113,8 @@ Primera versión (Fase 1 de Red Factory).
 - Plantillas de caso de uso, escenarios Gherkin y ADR en `docs/templates/`.
 - `managed-files.txt` con los archivos gestionados por la plantilla.
 
-[Unreleased]: https://github.com/RedSock-svc/red-template-product-spec/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/RedSock-svc/red-template-product-spec/compare/v0.6.1...HEAD
+[0.6.1]: https://github.com/RedSock-svc/red-template-product-spec/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/RedSock-svc/red-template-product-spec/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/RedSock-svc/red-template-product-spec/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/RedSock-svc/red-template-product-spec/compare/v0.3.1...v0.4.0
