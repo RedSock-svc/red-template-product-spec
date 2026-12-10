@@ -7,8 +7,10 @@ owners:
   product: {{ owners_product | tojson }}
   tech_lead: {{ owners_tech_lead | tojson }}
   security: {{ owners_security | tojson }}
-components: []        # llegan en Fase 3 con `factory component add`
+locales: {{ locales | tojson }}   # idiomas del usuario final; el primero es el de por defecto
+components: []        # llegan con `factory component add`, cada uno con sus capabilities
 external: []
+modules: {}           # un módulo por carpeta de spec/modules/, con sus owners desde mode: team
 public: []
 flows: {}
 deviations: []

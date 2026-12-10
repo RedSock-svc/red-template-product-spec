@@ -1,7 +1,7 @@
 # Contrato de eventos: cópialo a spec/contracts/<nombre>.v1.asyncapi.yaml (doc 11 §2.H y §2.K
 # de red-factory) y regístralo en product.yaml (exposes de quien publica, consumes de quien
-# escucha). Las transiciones (columna Emite) y los trigger de los procesos citan cada mensaje
-# como <nombre>.v1#<Mensaje>. Un cambio incompatible es un archivo nuevo v2.
+# escucha; quien publica tiene la capacidad events). Las transiciones (columna Emite), los
+# publishes y los actors {event: …} citan cada mensaje como <nombre>.v1#<Mensaje>. Un cambio incompatible es un archivo nuevo v2.
 asyncapi: 3.0.0
 info:
   title: Eventos de nombre-del-modulo

@@ -1,6 +1,6 @@
 # red-template-product-spec
 
-Plantilla [copier](https://copier.readthedocs.io/) que genera el repositorio `<producto>-spec` de un producto Red Factory: `product.yaml`, la estructura de `spec/`, `docs/` y `e2e/`, y su `AGENTS.md`.
+Plantilla [copier](https://copier.readthedocs.io/) que genera el repositorio `<producto>-spec` de un producto Red Factory: `product.yaml`, la estructura de `spec/` y `docs/`, `e2e/` si algún componente tiene la capacidad `ui`, y su `AGENTS.md`.
 
 ## Uso normal
 
@@ -13,7 +13,7 @@ factory product init demo --mode solo --profile standard --owner product:<usuari
 ## Uso manual (solo para probar la plantilla)
 
 ```powershell
-uvx copier copy --vcs-ref v0.4.0 gh:RedSock-svc/red-template-product-spec demo-spec
+uvx copier copy --vcs-ref v0.6.2 gh:RedSock-svc/red-template-product-spec demo-spec
 ```
 
 Copier pregunta los datos del producto. Después, valida y completa el resultado con `factory skills sync` dentro de `demo-spec`.
@@ -22,10 +22,10 @@ Copier pregunta los datos del producto. Después, valida y completa el resultado
 
 | Ruta | Qué es |
 |---|---|
-| `copier.yml` | Preguntas: `product`, `mode`, `profile`, `owners_*` y `factory_version` |
+| `copier.yml` | Preguntas: `product`, `mode`, `profile`, `owners_*`, `locales`, `with_e2e` y `factory_version`. `locales` y `with_e2e` las responde `factory`, no la persona |
 | `managed-files.txt` | Archivos que el producto no edita a mano (solo cambian con `copier update`) |
 | `template/` | Lo que se copia a cada `<producto>-spec`, incluido su CI `.github/workflows/spec.yml` (sale de `spec.yml.jinja`) |
-| `.github/workflows/ci-template.yml` | CI de la plantilla: genera una spec con copier y comprueba que pasa `factory check spec` |
+| `.github/workflows/ci-template.yml` | CI de la plantilla: genera una spec con copier (con y sin `e2e/`, con uno y dos idiomas) y comprueba que pasa `factory check spec`, también con las plantillas de `docs/templates/` copiadas y rellenadas |
 
 ## La versión de `factory` en el CI del producto
 

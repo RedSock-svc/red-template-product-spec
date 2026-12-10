@@ -47,7 +47,7 @@
   requirement: >-
     Las pantallas no presentan infracciones de accesibilidad de impacto serio o crítico
     según axe.
-  applies_to: ["kind:web", "kind:mobile"]
+  applies_to: ["capability:ui"]
   use_cases: ["*"]
   verified_by: Comprobación axe dentro de los tests de aceptación de interfaz
 
@@ -56,6 +56,6 @@
   requirement: >-
     Los datos persistentes tienen copia de seguridad diaria y la restauración se prueba al
     menos una vez antes de la primera salida a producción.
-  applies_to: ["*"]
+  applies_to: ["capability:stateful"]
   use_cases: ["*"]
   verified_by: Registro de la prueba de restauración en docs/

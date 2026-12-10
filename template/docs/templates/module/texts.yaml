@@ -1,6 +1,7 @@
 # Textos visibles y mensajes de error del módulo (doc 11 §2.C de red-factory).
-# Claves en inglés y únicas en todo el producto; textos en el idioma del cliente (FAC-003).
-# Cada código de error que llega a web o mobile tiene aquí su texto. Ejemplo:
+# Claves en inglés y únicas en todo el producto. Los textos van en los `locales` de
+# product.yaml: con un idioma, una cadena; con varios, un mapa con todos (es: …, en: …).
+# Cada código de error que llega a un componente con ui tiene aquí su texto. Ejemplo:
 #
 # errors:
 #   STOCK_INSUFICIENTE: "No hay unidades suficientes para completar tu pedido."

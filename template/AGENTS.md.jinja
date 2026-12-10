@@ -17,34 +17,36 @@ La especificación de **{{ product }}**: define **qué** debe construirse, no c�
 ```text
 product.yaml                manifiesto del producto
 spec/glossary.md            vocabulario del negocio
-spec/roles.yaml             quién usa el producto (los actor y los x-roles)
+spec/roles.yaml             quién usa el producto (los role de actors y los x-roles)
 spec/texts.yaml             textos y errores comunes a varios módulos
 spec/modules/<modulo>/      todo lo de un área de negocio (kebab-case, en inglés):
   domain.md                   entidades, clase de cada dato, estados y transiciones
   rules.md                    reglas de negocio (### BR-XXX · título)
   texts.yaml                  textos visibles y mensajes de error
-  navigation.md               pantallas del módulo, si hay web o mobile
-  use-cases/UC-XXX-*/         use-case.md + acceptance.feature (+ interface.md si hay UI)
+  navigation.md               pantallas del módulo, si algún componente tiene ui
+  use-cases/UC-XXX-*/         use-case.md + acceptance.feature (+ interface.md si toca ui)
 spec/contracts/             APIs y eventos (<nombre>.vN.openapi.yaml / .asyncapi.yaml), con x-roles
 spec/requirements/          base.yaml (NFR-BASE, gestionado) y non-functional.yaml (NFR-XXX)
-docs/                       architecture.md (visión y alcance), adr/, security/threats.md, incidents/, templates/
-e2e/                        tests Playwright de los escenarios @e2e
+docs/                       architecture.md (visión, alcance, contexto, módulos y riesgos), adr/, security/threats.md, incidents/, templates/
+e2e/                        tests Playwright de los escenarios @e2e (llega con el primer componente con ui)
 ```
 
 Las plantillas de `docs/templates/` se copian por carpetas:
 
 - **Módulo nuevo:** `docs/templates/module/` → `spec/modules/<modulo>/`.
-- **Caso de uso nuevo:** `docs/templates/use-case/` → `spec/modules/<modulo>/use-cases/UC-XXX-<nombre>/`. Su `actor` es un rol de `spec/roles.yaml` y su `module`, el nombre de la carpeta del módulo.
-- **Pantallas (solo si hay web o mobile):** `docs/templates/screens/interface.md` a la carpeta del caso de uso y `navigation.md` a la del módulo.
+- **Caso de uso nuevo:** `docs/templates/use-case/` → `spec/modules/<modulo>/use-cases/UC-XXX-<nombre>/`. Sus `actors` dicen quién o qué lo inicia (`role`, `schedule`, `event` o `webhook`) y su `module` es el nombre de la carpeta del módulo.
+- **Pantallas (solo si toca un componente con `ui`):** `docs/templates/screens/interface.md` a la carpeta del caso de uso y `navigation.md` a la del módulo.
 - **Contrato nuevo:** `docs/templates/contract.openapi.yaml` (API) o `contract.asyncapi.yaml` (eventos) → `spec/contracts/<nombre>.v1.<openapi|asyncapi>.yaml`.
 
-Un proceso sin persona (cron, worker) es un caso de uso con un actor de tipo `system` en `spec/roles.yaml` y un `trigger` (horario o evento). Los avisos (email, push, SMS) van en `notifications:` de un `texts.yaml` y el caso de uso que los envía los cita.
+**Las capacidades mandan.** Cada componente de `product.yaml` declara sus `capabilities` (`ui`, `http`, `events`, `stateful`, `offline`, `device`), y de ellas sale qué piezas necesita cada caso de uso: operaciones OpenAPI con `http`, mensajes AsyncAPI con `events`, y pantallas, navegación y textos con `ui`.
+
+Un proceso sin persona (cron, evento, webhook) es un caso de uso con `actors: [{schedule: …}]`, `[{event: …}]` o `[{webhook: …}]`, sin rol inventado. Los eventos que emite van en `publishes`. Los avisos (email, push, SMS) van en `notifications:` de un `texts.yaml` y el caso de uso que los envía los cita.
 
 Los identificadores (`UC-`, `BR-`, pantallas y claves de texto) son únicos en todo el producto, no solo en su módulo.
 
 ## Idioma
 
-Carpetas, claves YAML e identificadores (`UC-`, `BR-`, `NFR-`, `ADR-`) en inglés. Prosa, reglas, textos y escenarios Gherkin (`# language: es`) en español.
+Carpetas, claves YAML e identificadores (`UC-`, `BR-`, `NFR-`, `ADR-`) en inglés. Prosa, reglas y escenarios Gherkin (`# language: es`) en español. Los textos del usuario final van en los idiomas de `locales` de `product.yaml`: con uno, cada texto es una cadena; con varios, un mapa con todos (`es: …`, `en: …`).
 
 ## Archivos que no se editan a mano
 

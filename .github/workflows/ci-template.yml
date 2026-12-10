@@ -1,12 +1,13 @@
 # CI de la plantilla: genera un <producto>-spec con copier desde este commit y
 # comprueba que `factory check spec` lo acepta tal cual sale.
 #
-# - Se prueban dos combinaciones: la mínima (solo/standard) y la que exige
-#   responsables de seguridad (scale/regulated).
+# - Se prueban dos combinaciones: la mínima (solo/standard, un idioma, sin e2e/) y la que
+#   exige responsables de seguridad (scale/regulated), con dos idiomas y e2e/.
 # - `factory` se instala a la versión que declara el product.yaml generado (default de
 #   `factory_version` en copier.yml), con el token de la App red-factory-reader.
 # - La versión de `flow-spec.yml@vX.Y.Z` que fija spec.yml debe ser esa misma versión.
-# - Las plantillas de docs/templates que se copian tal cual a spec/ también pasan la revisión.
+# - Las plantillas de docs/templates que se copian tal cual a spec/ también pasan la revisión,
+#   y las de caso de uso y pantallas, rellenadas, con un solo idioma.
 name: ci-template
 
 on:
@@ -33,9 +34,13 @@ jobs:
           - mode: solo
             profile: standard
             security: ""
+            locales: "[es]"
+            with_e2e: false
           - mode: scale
             profile: regulated
             security: "[marta]"
+            locales: "[es, en]"
+            with_e2e: true
     steps:
       - name: Descargar la plantilla
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -52,10 +57,13 @@ jobs:
           MODE: ${{ matrix.mode }}
           PROFILE: ${{ matrix.profile }}
           SECURITY: ${{ matrix.security }}
+          LOCALES: ${{ matrix.locales }}
+          WITH_E2E: ${{ matrix.with_e2e }}
         run: |
           args=(--vcs-ref HEAD --defaults
             --data product=demo --data "mode=${MODE}" --data "profile=${PROFILE}"
-            --data "owners_product=[ana]" --data "owners_tech_lead=[luis]")
+            --data "owners_product=[ana]" --data "owners_tech_lead=[luis]"
+            --data "locales=${LOCALES}" --data "with_e2e=${WITH_E2E}")
           if [ -n "${SECURITY}" ]; then
             args+=(--data "owners_security=${SECURITY}")
           fi
@@ -81,16 +89,36 @@ jobs:
       - name: Revisar la spec generada
         run: factory check spec --path "${SPEC}"
 
+      - name: e2e/ solo con with_e2e
+        env:
+          WITH_E2E: ${{ matrix.with_e2e }}
+        run: |
+          if [ "${WITH_E2E}" = "true" ] && [ ! -f "${SPEC}/e2e/package.json" ]; then
+            echo "::error::Con with_e2e=true la spec debe traer e2e/package.json."
+            exit 1
+          fi
+          if [ "${WITH_E2E}" = "false" ] && [ -e "${SPEC}/e2e" ]; then
+            echo "::error::Con with_e2e=false la spec no debe traer e2e/."
+            exit 1
+          fi
+          echo "OK: with_e2e=${WITH_E2E}"
+
       - name: Las plantillas de módulo y de contratos pasan factory check spec
         run: |
           cd "${SPEC}"
           cp -r docs/templates/module spec/modules/example
+          # Cada módulo se declara en modules (FAC-008); owners es obligatorio desde team.
+          sed -i 's/^modules: {}.*$/modules: {example: {owners: [luis]}}/' product.yaml
           cp docs/templates/contract.openapi.yaml spec/contracts/example-api.v1.openapi.yaml
           cp docs/templates/contract.asyncapi.yaml spec/contracts/example-events.v1.asyncapi.yaml
           # El contrato de ejemplo cita el rol `customer` en x-roles.
           printf '%s\n' '- id: customer' '  name: Cliente' '  audience: customer' \
             '  description: Ejemplo.' > spec/roles.yaml
           factory check spec
+
+      - name: Las plantillas de caso de uso y pantallas pasan factory check spec
+        if: matrix.locales == '[es]'
+        run: bash .github/scripts/check-use-case-templates.sh
 
       - name: spec.yml usa flow-spec.yml de la misma versión que factory_version
         env:

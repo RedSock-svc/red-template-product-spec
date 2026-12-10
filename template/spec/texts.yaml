@@ -1,11 +1,16 @@
 # Textos visibles y mensajes de error comunes a varios módulos (doc 11 §2.C de red-factory).
 # Los de un solo módulo van en spec/modules/<modulo>/texts.yaml. Las claves son únicas en
 # todo el producto.
-# Claves en inglés; textos en el idioma del cliente (FAC-003). Ejemplo:
+# Claves en inglés. Los textos van en los `locales` de product.yaml: con un idioma, una
+# cadena; con varios, un mapa con todos. Ejemplo con locales: [es, en]:
 #
 # errors:
-#   STOCK_INSUFICIENTE: "No hay unidades suficientes para completar tu pedido."
+#   STOCK_INSUFICIENTE:
+#     es: "No hay unidades suficientes para completar tu pedido."
+#     en: "There are not enough units to complete your order."
 # ui:
-#   common.retry_button: "Reintentar"
+#   common.retry_button:
+#     es: "Reintentar"
+#     en: "Retry"
 errors: {}
 ui: {}

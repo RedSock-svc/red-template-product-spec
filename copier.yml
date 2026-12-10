@@ -42,10 +42,20 @@ owners_security:
   default: []
   when: "{{ profile == 'regulated' or mode == 'scale' }}"
 
+locales:
+  type: yaml
+  help: "Idiomas del usuario final en BCP 47, como lista; el primero es el de por defecto (ej. [es, en])"
+  default: [es]
+
+with_e2e:
+  type: bool
+  help: "¿Hay algún componente con la capacidad ui? Entonces la spec lleva e2e/ (lo decide factory)"
+  default: false
+
 factory_version:
   type: str
   help: Versión de red-factory que crea el producto (`factory product init` pasa la suya)
-  default: "0.5.0"
+  default: "0.12.0"
   # También fija `flow-spec.yml@v<versión>` en spec.yml: tiene que ser un tag que exista.
   validator: >-
     {% if factory_version.split('.') | length != 3
