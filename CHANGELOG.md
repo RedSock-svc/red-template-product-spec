@@ -6,8 +6,13 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Unreleased]
 
+## [0.6.3] - 2026-12-10
+
+Las specs nuevas usan `factory` 0.13.0 y su `.gitignore` está completo.
+
 ### Changed
 
+- `factory_version` por defecto pasa a `0.13.0`, la primera con `factory spec upgrade` para poner la spec al día.
 - El `.gitignore` del producto ignora también los ajustes personales de los agentes de IA (`.claude/settings.local.json`), los temporales de vim (`*.swp`) y `desktop.ini` de Windows, igual que `red-factory`.
 - El `.gitignore` del repositorio de la plantilla ignora secretos, editores, ajustes personales de agentes y archivos del sistema, no solo `/out/`.
 
@@ -126,7 +131,8 @@ Primera versión (Fase 1 de Red Factory).
 - Plantillas de caso de uso, escenarios Gherkin y ADR en `docs/templates/`.
 - `managed-files.txt` con los archivos gestionados por la plantilla.
 
-[Unreleased]: https://github.com/RedSock-svc/red-template-product-spec/compare/v0.6.2...HEAD
+[Unreleased]: https://github.com/RedSock-svc/red-template-product-spec/compare/v0.6.3...HEAD
+[0.6.3]: https://github.com/RedSock-svc/red-template-product-spec/compare/v0.6.2...v0.6.3
 [0.6.2]: https://github.com/RedSock-svc/red-template-product-spec/compare/v0.6.1...v0.6.2
 [0.6.1]: https://github.com/RedSock-svc/red-template-product-spec/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/RedSock-svc/red-template-product-spec/compare/v0.5.0...v0.6.0
