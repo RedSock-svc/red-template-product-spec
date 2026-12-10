@@ -6,6 +6,10 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Unreleased]
 
+### Changed
+
+- `factory_version` por defecto pasa a `0.12.0`: las specs nuevas reciben la skill `change-uc` y las mejoras de `product-discovery` y `specify-uc` (requisitos `NFR-` con cifra, *feature flags*, primera revisión de `threats.md`, glosario y retención de datos personales).
+
 ## [0.6.1] - 2026-12-09
 
 Cobertura de errores y de acceso denegado en los escenarios (`factory` 0.9.0).
