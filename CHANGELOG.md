@@ -6,6 +6,10 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Unreleased]
 
+## [0.6.2] - 2026-12-10
+
+Las specs nuevas usan `factory` 0.12.0.
+
 ### Changed
 
 - `factory_version` por defecto pasa a `0.12.0`: las specs nuevas reciben la skill `change-uc` y las mejoras de `product-discovery` y `specify-uc` (requisitos `NFR-` con cifra, *feature flags*, primera revisión de `threats.md`, glosario y retención de datos personales).
@@ -117,7 +121,8 @@ Primera versión (Fase 1 de Red Factory).
 - Plantillas de caso de uso, escenarios Gherkin y ADR en `docs/templates/`.
 - `managed-files.txt` con los archivos gestionados por la plantilla.
 
-[Unreleased]: https://github.com/RedSock-svc/red-template-product-spec/compare/v0.6.1...HEAD
+[Unreleased]: https://github.com/RedSock-svc/red-template-product-spec/compare/v0.6.2...HEAD
+[0.6.2]: https://github.com/RedSock-svc/red-template-product-spec/compare/v0.6.1...v0.6.2
 [0.6.1]: https://github.com/RedSock-svc/red-template-product-spec/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/RedSock-svc/red-template-product-spec/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/RedSock-svc/red-template-product-spec/compare/v0.4.0...v0.5.0
