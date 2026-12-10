@@ -8,10 +8,15 @@ node_modules/
 e2e/test-results/
 e2e/playwright-report/
 
-# Editores
+# Editores e IDEs
 .idea/
 .vscode/
+*.swp
 
-# Sistema
+# Ajustes personales de agentes de IA
+.claude/settings.local.json
+
+# Sistema operativo
 .DS_Store
 Thumbs.db
+desktop.ini

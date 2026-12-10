@@ -1,2 +1,20 @@
-# Pruebas locales de la plantilla
+# Pruebas locales de la plantilla (copier copy . out/...)
 /out/
+
+# Secretos: nunca se versionan
+.env
+.env.*
+!.env.example
+
+# Editores e IDEs
+.idea/
+.vscode/
+*.swp
+
+# Ajustes personales de agentes de IA
+.claude/settings.local.json
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini

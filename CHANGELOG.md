@@ -6,6 +6,11 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Unreleased]
 
+### Changed
+
+- El `.gitignore` del producto ignora también los ajustes personales de los agentes de IA (`.claude/settings.local.json`), los temporales de vim (`*.swp`) y `desktop.ini` de Windows, igual que `red-factory`.
+- El `.gitignore` del repositorio de la plantilla ignora secretos, editores, ajustes personales de agentes y archivos del sistema, no solo `/out/`.
+
 ## [0.6.2] - 2026-12-10
 
 Las specs nuevas usan `factory` 0.12.0.
